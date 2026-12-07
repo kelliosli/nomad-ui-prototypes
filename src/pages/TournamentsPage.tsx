@@ -30,7 +30,7 @@ function dayParts(iso: string) {
 }
 
 export function TournamentsPage() {
-  const { t, lang } = useI18n()
+  const { t } = useI18n()
   const copy = t.tournaments
   const [query, setQuery] = useState('')
   const [month, setMonth] = useState('2026-12')
@@ -75,12 +75,6 @@ export function TournamentsPage() {
   const upcoming = matched.filter((item) => !isPast(item))
   const mine = upcoming.find((item) => item.mineToday)
   const nextOpen = upcoming.find((item) => item.action === 'enter')
-  const cityLabel = city === 'all' ? copy.allCities : copy.cities[city]
-  const [year, monthNumber] = month.split('-').map(Number) as [number, number]
-  const monthSentence =
-    lang === 'en'
-      ? `${copy.months[monthNumber - 1]} ${year}`
-      : `${copy.months[monthNumber - 1].toLocaleLowerCase(lang === 'kk' ? 'kk' : 'ru')} ${year}`
   const dirty = query !== '' || month !== '2026-12' || city !== 'astana' || kind !== 'all' || chips.length > 0
 
   const chipList: { id: Chip; label: string }[] = [
@@ -130,11 +124,6 @@ export function TournamentsPage() {
       <div className="schedule__head">
         <div>
           <h1 className="page-title">{copy.title}</h1>
-          <p className="schedule__sub">
-            {copy.subtitle.split('{city}')[0]}
-            <strong>{cityLabel}</strong>
-            {` · ${monthSentence}`}
-          </p>
         </div>
         <div className="seg" role="group" aria-label={copy.title}>
           <button type="button" aria-pressed={view === 'list'} onClick={() => setView('list')}>

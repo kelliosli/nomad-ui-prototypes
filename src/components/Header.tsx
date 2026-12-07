@@ -69,7 +69,7 @@ export function Header() {
             </button>
           )}
           <LangSwitch />
-          <Link className="btn btn--ghost" to="/login/club">
+          <Link className="btn btn--ghost btn--quiet" to="/login/club">
             <HouseIcon />
             <span className="btn__full">{t.header.clubLogin}</span>
             <span className="btn__short">{t.header.clubLoginShort}</span>

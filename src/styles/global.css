@@ -119,6 +119,21 @@ img { max-width: 100%; }
   border-radius: 10px;
 }
 
+.top .btn--quiet {
+  border-color: transparent;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.42);
+  font-weight: 500;
+  font-size: 13px;
+  min-height: 32px;
+  padding: 0 4px;
+}
+
+.top .btn--quiet:hover {
+  border-color: transparent;
+  color: rgba(255, 255, 255, 0.78);
+}
+
 .iconbtn {
   width: 36px;
   height: 36px;
