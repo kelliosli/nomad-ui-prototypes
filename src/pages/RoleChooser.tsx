@@ -17,7 +17,7 @@ export function RoleChooser() {
           n="01"
           title={t.home.playTitle}
           text={t.home.playText}
-          href="/play"
+          href="/tournaments"
           cta={{ href: '/tournaments', label: t.home.playCta }}
         />
         <GlassCard n="02" title={t.home.trainTitle} text={t.home.trainText} href="/train" />
