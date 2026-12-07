@@ -16,6 +16,10 @@ export const en = {
     sections: 'Sections',
   },
   home: {
+    ratingIntroTitle: 'Nomad rating',
+    ratingIntroText:
+      'One table tennis rating for Kazakhstan. It updates after every tournament match: a win against a stronger player is worth more.',
+    ratingHowLink: 'How the rating works →',
     titleLead: 'I',
     titleAccent: 'want...',
     subtitle: 'Choose where to start on the platform',
@@ -206,7 +210,7 @@ export const en = {
       system: 'Internal',
     },
     entries: {
-      home: { title: 'I want…', purpose: 'Home: six cards open the player, training, booking, organizer, coach and club flows.' },
+      home: { title: 'I want…', purpose: 'Home: a short note on the Nomad rating, then six cards for the player, training, booking, organizer, coach and club flows.' },
       play: { title: 'Play', purpose: 'Player hub: tournaments, rating and account.' },
       tournaments: { title: 'Tournaments', purpose: 'Amateur calendar: filters, seats per category, one entry fee.' },
       tournament: { title: 'Tournament', purpose: 'Format, categories, open seats, fee and entry.' },
@@ -214,6 +218,7 @@ export const en = {
       live: { title: 'Live', purpose: 'Board, tables and score of a tournament in progress.' },
       checkin: { title: "I'm here", purpose: 'Check in before a match, by desk QR or the button on your phone.' },
       rating: { title: 'Rating', purpose: 'Amateur rating table and a link into a player profile.' },
+      ratingHow: { title: 'How the rating works', purpose: 'How Nomad points are calculated: every tournament match counts, and a win against a stronger player is worth more.' },
       player: { title: 'Player profile', purpose: 'Rating, matches and clubs for one player.' },
       me: { title: 'Account', purpose: 'Entries, teams and notifications.' },
       entries: { title: 'My entries', purpose: 'Tournament entries and payment status.' },

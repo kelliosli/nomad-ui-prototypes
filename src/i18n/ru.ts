@@ -3,7 +3,7 @@ import type { ScreenId } from '../mocks/sitemap'
 const entries: Record<ScreenId, { title: string; purpose: string }> = {
   home: {
     title: 'Я хочу…',
-    purpose: 'Главный экран: шесть карточек ведут в сценарии игрока, тренировок, брони, организатора, тренера и клуба.',
+    purpose: 'Главный экран: коротко о рейтинге Nomad и шесть карточек — игрок, тренировки, бронь, организатор, тренер и клуб.',
   },
   play: {
     title: 'Играть',
@@ -32,6 +32,10 @@ const entries: Record<ScreenId, { title: string; purpose: string }> = {
   rating: {
     title: 'Рейтинг',
     purpose: 'Таблица любительского рейтинга и переход в профиль игрока.',
+  },
+  ratingHow: {
+    title: 'Как считается рейтинг',
+    purpose: 'Пояснение формулы: очки за каждый матч на турнире, больше за победу над сильным соперником.',
   },
   player: {
     title: 'Профиль игрока',
@@ -170,6 +174,10 @@ export const ru = {
     sections: 'Разделы',
   },
   home: {
+    ratingIntroTitle: 'Рейтинг Nomad',
+    ratingIntroText:
+      'Единый рейтинг настольного тенниса Казахстана. Считается по каждому матчу на турнирах: победа над сильным соперником приносит больше очков.',
+    ratingHowLink: 'Как считается рейтинг →',
     titleLead: 'Я',
     titleAccent: 'хочу...',
     subtitle: 'Выберите, с чего начать на платформе',

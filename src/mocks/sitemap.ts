@@ -12,6 +12,7 @@ export const screens = [
   { id: 'live', path: '/t/:tournamentSlug/live', status: 'planned', group: 'player', clicks: 2, parent: 'tournament' },
   { id: 'checkin', path: '/t/:tournamentSlug/checkin', status: 'planned', group: 'player', clicks: 2, parent: 'tournament' },
   { id: 'rating', path: '/rating', status: 'planned', group: 'player', clicks: 1, parent: 'play' },
+  { id: 'ratingHow', path: '/rating/how', status: 'planned', group: 'player', clicks: 2, parent: 'rating' },
   { id: 'player', path: '/players/:playerId', status: 'planned', group: 'player', clicks: 2, parent: 'rating' },
   { id: 'me', path: '/me', status: 'planned', group: 'player', clicks: 2, parent: 'play' },
   { id: 'entries', path: '/me/entries', status: 'planned', group: 'player', clicks: 3, parent: 'me' },
