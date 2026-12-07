@@ -32,6 +32,21 @@ img { max-width: 100%; }
   pointer-events: none;
 }
 
+.page-bg__art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 72% 62%;
+}
+
+.page-bg__shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(7, 20, 39, 0.5) 0%, rgba(7, 20, 39, 0.58) 42%, rgba(7, 20, 39, 0.78) 100%);
+}
+
 .page-bg__glow {
   position: absolute;
   top: -160px;

@@ -51,7 +51,7 @@ Oswald and Inter are self-hosted and include Cyrillic plus Cyrillic Extended, so
 
 ## Background
 
-The page canvas is only `PageBackground`: `#071427` and one soft orange glow at about 7% opacity. Hall photos were removed by the owner on 7 Dec 2026.
+The page canvas is only `PageBackground`: navy `#071427`, the racket-and-ball image, and one soft orange glow at about 7% opacity.
 
 ## Example data
 
