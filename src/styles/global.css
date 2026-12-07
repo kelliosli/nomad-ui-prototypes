@@ -206,55 +206,45 @@ img { max-width: 100%; }
 .top__drawer a.active { color: var(--accent); background: rgba(255, 107, 26, 0.1); }
 
 .home { padding: 18px 0 48px; }
-.rating-intro {
-  margin: 2px auto 34px;
-  max-width: 760px;
+.home-intro {
+  margin: 2px auto 28px;
+  max-width: 100%;
   text-align: center;
 }
-.rating-intro__title {
-  margin: 0;
+.home-intro__title {
+  margin: 0 auto;
   font-family: var(--display);
   font-weight: 600;
-  font-size: clamp(30px, 4.2vw, 48px);
-  line-height: 0.95;
+  font-size: clamp(26px, 2.6vw, 36px);
+  line-height: 1;
   letter-spacing: 0.02em;
   text-transform: uppercase;
   overflow-wrap: break-word;
 }
-.rating-intro__text {
+.home-intro__text {
   margin: 12px auto 0;
-  max-width: 46rem;
+  max-width: 52rem;
   color: var(--text-dim);
   font-size: 17px;
   line-height: 1.45;
   overflow-wrap: break-word;
 }
-.rating-intro__how {
-  display: inline-flex;
-  align-items: center;
-  margin-top: 12px;
-  color: var(--accent);
-  font-size: 14px;
-  font-weight: 700;
-  text-decoration: none;
-}
-.rating-intro__how:hover { color: var(--accent-hover); }
 .home__title {
-  margin: 6px 0 8px;
+  margin: 0 0 4px;
   text-align: center;
-  font-family: var(--display);
+  font-family: var(--sans);
   font-weight: 600;
-  font-size: clamp(40px, 6.4vw, 76px);
-  line-height: 0.92;
-  letter-spacing: 0.01em;
-  text-transform: uppercase;
-}
-.accent { color: var(--accent); }
-.home__sub {
-  margin: 0 0 26px;
-  text-align: center;
-  color: var(--text-dim);
   font-size: 18px;
+  line-height: 1.25;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #fff;
+}
+.home__sub {
+  margin: 0 0 18px;
+  text-align: center;
+  color: var(--text-faint);
+  font-size: 14px;
 }
 
 .kicker {
@@ -745,10 +735,11 @@ img { max-width: 100%; }
   .lang__btn { height: 34px; min-width: 46px; padding: 0 8px; }
   .iconbtn { width: 34px; height: 34px; }
   .home { padding-top: 12px; }
-  .rating-intro { margin-bottom: 22px; }
-  .rating-intro__text { font-size: 15px; }
-  .rating-intro__how { font-size: 13px; }
-  .home__sub { font-size: 15px; margin-bottom: 18px; }
+  .home-intro { margin-bottom: 20px; }
+  .home-intro__title { font-size: 26px; }
+  .home-intro__text { font-size: 15px; }
+  .home__title { font-size: 16px; }
+  .home__sub { font-size: 13px; margin-bottom: 14px; }
   .kicker { letter-spacing: 0.06em; font-size: 11px; }
   .kicker--pro { display: flex; align-items: center; gap: 8px; }
   .kicker__mark { display: inline-block; flex: none; }
@@ -813,7 +804,6 @@ img { max-width: 100%; }
 
 @media (max-width: 380px) {
   .players .gcard:not(.gcard--hero) .gcard__title { font-size: 13px; max-width: 100%; }
-  .home__title { font-size: 36px; }
   .brand img { height: 26px; }
   .btn { padding: 0 8px; }
 }

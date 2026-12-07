@@ -1,24 +1,19 @@
-import { Link } from 'react-router'
 import { GlassCard, RatingLink } from '../components/GlassCard'
-import { Tx } from '../components/Tx'
 import { useI18n } from '../i18n/context'
 
 export function RoleChooser() {
   const { t } = useI18n()
   return (
     <main className="wrap home">
-      <section className="rating-intro" aria-labelledby="rating-intro-title">
-        <h1 id="rating-intro-title" className="rating-intro__title">
-          {t.home.ratingIntroTitle}
+      <section className="home-intro" aria-labelledby="home-intro-title">
+        <h1 id="home-intro-title" className="home-intro__title">
+          {t.home.introTitle}
         </h1>
-        <p className="rating-intro__text">{t.home.ratingIntroText}</p>
-        <Link className="rating-intro__how" to="/rating/how">
-          <Tx text={t.home.ratingHowLink} />
-        </Link>
+        <p className="home-intro__text">{t.home.introText}</p>
       </section>
 
       <h2 className="home__title">
-        <span>{t.home.titleLead}</span> <span className="accent">{t.home.titleAccent}</span>
+        {t.home.titleLead} {t.home.titleAccent}
       </h2>
       <p className="home__sub">{t.home.subtitle}</p>
 
