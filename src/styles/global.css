@@ -110,6 +110,12 @@ img { max-width: 100%; }
 .btn.is-disabled { opacity: 0.55; pointer-events: none; }
 .btn__short { display: none; }
 
+.top .btn,
+.top .lang__btn,
+.top .iconbtn {
+  border-radius: 10px;
+}
+
 .iconbtn {
   width: 36px;
   height: 36px;
