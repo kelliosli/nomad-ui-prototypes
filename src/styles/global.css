@@ -276,6 +276,9 @@ img { max-width: 100%; }
   display: flex;
   flex-direction: column;
 }
+.gcard--cue {
+  transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
 .gcard--hero {
   border-color: rgba(255, 107, 26, 0.55);
   background:
@@ -294,6 +297,22 @@ img { max-width: 100%; }
   text-decoration: none;
   flex: 1;
   min-width: 0;
+}
+.gcard--cue .gcard__main { padding-right: 56px; }
+.gcard__cue {
+  position: absolute;
+  z-index: 2;
+  top: 14px;
+  right: 14px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  transition: transform 200ms ease;
 }
 .gcard__title {
   margin: 0;
@@ -335,6 +354,15 @@ img { max-width: 100%; }
 
 @media (hover: hover) {
   .gcard:hover { transform: translateY(-3px); border-color: rgba(255, 107, 26, 0.75); }
+  .gcard--cue:hover { box-shadow: 0 22px 48px rgba(0, 0, 0, 0.42); }
+  .gcard--cue:hover .gcard__cue { transform: translateX(4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gcard--cue,
+  .gcard__cue { transition: none; }
+  .gcard--cue:hover,
+  .gcard--cue:hover .gcard__cue { transform: none; }
 }
 
 .arrow { display: inline-block; vertical-align: -3px; margin-left: 6px; }
@@ -747,6 +775,8 @@ img { max-width: 100%; }
   .gcard--hero { grid-column: 1 / -1; min-height: 214px; }
   .players .gcard:not(.gcard--hero) { min-height: 156px; }
   .players .gcard:not(.gcard--hero) .gcard__main { padding: 14px 12px 12px; }
+  .players .gcard--cue:not(.gcard--hero) .gcard__main { padding: 14px 48px 12px 12px; }
+  .pros .gcard--cue .gcard__main { padding-right: 52px; }
   .players .gcard:not(.gcard--hero) .gcard__title { font-size: 15px; max-width: 100%; line-height: 0.95; }
   .players .gcard:not(.gcard--hero) .gcard__text { font-size: 12px; max-width: 100%; }
   .players .gcard:not(.gcard--hero) .gcard__num { font-size: 78px; }
