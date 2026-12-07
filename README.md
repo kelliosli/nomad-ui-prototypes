@@ -51,7 +51,7 @@ Oswald and Inter are self-hosted and include Cyrillic plus Cyrillic Extended, so
 
 ## Background
 
-The page canvas is only `PageBackground`: navy `#071427`, the racket-and-ball image, and one soft orange glow at about 7% opacity.
+The page canvas is only `PageBackground`: navy `#071427` with `bg-desktop` from 640px and `bg-mobile` below that (webp, jpg fallback).
 
 ## Example data
 

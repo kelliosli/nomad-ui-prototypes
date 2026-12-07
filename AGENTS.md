@@ -9,7 +9,7 @@ Colors, type and the card fill live in `src/styles/tokens.css`.
 - Background `#071427`, raised card `#0e1c34`, accent `#ff6b1a`, hover `#ff8236`, muted `#5d6676`.
 - Display face Oswald, body Inter. Both are self-hosted under `public/fonts`.
 - Glass cards: dark slate fill, 1px translucent border, 28px radius, outlined orange number clipped at the bottom right. The hero card adds an orange wash.
-- The page background is only `src/components/PageBackground.tsx`. It is navy, the racket-and-ball image `public/bg-rackets.webp`, and one soft orange glow. Change that picture there, not on each page.
+- The page background is only `src/components/PageBackground.tsx`. Use `public/bg-desktop` from 640px and `public/bg-mobile` below that. Do not add a second background on a page.
 
 Breakpoints: under 640, 640–1023, 1024 and up.
 
