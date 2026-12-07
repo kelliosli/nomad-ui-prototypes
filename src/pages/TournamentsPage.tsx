@@ -28,7 +28,6 @@ function dayParts(iso: string) {
 export function TournamentsPage() {
   const { t } = useI18n()
   const copy = t.tournaments
-  const [query, setQuery] = useState('')
   const [city, setCity] = useState<CityId | 'all'>('all')
   const [kind, setKind] = useState<'all' | 'leagues'>('all')
   const [when, setWhen] = useState<When>('all')
@@ -39,9 +38,6 @@ export function TournamentsPage() {
     if (city !== 'all' && item.city !== city) return false
     if (kind === 'leagues' && item.kind !== 'league') return false
     if (seatsOnly && !item.seats) return false
-    const detail = copy.items[item.id]
-    const blob = [detail.title, detail.when, detail.where, ...detail.lines].join(' ').toLowerCase()
-    if (query.trim() && !blob.includes(query.trim().toLowerCase())) return false
     if (when === 'finished') return isPast(item)
     if (isPast(item)) return false
     if (when === 'live') return item.statuses.includes('live')
@@ -63,14 +59,6 @@ export function TournamentsPage() {
       <div className="schedule__head">
         <h1 className="page-title">{copy.title}</h1>
       </div>
-
-      <label className="search">
-        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
-          <circle cx="7" cy="7" r="4.2" fill="none" stroke="currentColor" strokeWidth="1.4" />
-          <path d="M10.4 10.4 13.5 13.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
-        </svg>
-        <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder={copy.search} type="search" />
-      </label>
 
       <div className="filterbar">
         <div className="seg seg--bar" role="group" aria-label={copy.whenAll}>
