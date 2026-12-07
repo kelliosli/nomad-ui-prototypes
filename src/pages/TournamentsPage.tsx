@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router'
 import { RatingLink } from '../components/GlassCard'
 import { Tx } from '../components/Tx'
@@ -10,13 +10,9 @@ import {
   type BadgeId,
   type CityId,
   type ExampleTournament,
-  type StatusFlag,
 } from '../mocks/tournaments'
 
-type Chip = 'open' | 'today' | 'live' | 'done' | 'fit' | 'seats' | 'single' | 'double' | 'team' | 'r350' | 'women' | 'nomad'
-
-const STATUS_CHIPS: Chip[] = ['open', 'today', 'live', 'done']
-const TYPE_CHIPS: Chip[] = ['single', 'double', 'team']
+type When = 'all' | 'upcoming' | 'live' | 'finished'
 
 function money(value: number, lang: Lang) {
   const formatted = new Intl.NumberFormat(lang === 'en' ? 'en-US' : 'ru-RU').format(value)
@@ -33,135 +29,73 @@ export function TournamentsPage() {
   const { t } = useI18n()
   const copy = t.tournaments
   const [query, setQuery] = useState('')
-  const [month, setMonth] = useState('2026-12')
-  const [city, setCity] = useState<CityId | 'all'>('astana')
+  const [city, setCity] = useState<CityId | 'all'>('all')
   const [kind, setKind] = useState<'all' | 'leagues'>('all')
-  const [chips, setChips] = useState<Chip[]>([])
-  const [showPast, setShowPast] = useState(false)
+  const [when, setWhen] = useState<When>('all')
+  const [seatsOnly, setSeatsOnly] = useState(false)
   const [view, setView] = useState<'list' | 'calendar'>('list')
 
-  const months = useMemo(() => [...new Set(exampleTournaments.map((item) => item.date.slice(0, 7)))].sort(), [])
-
   const passes = (item: ExampleTournament) => {
-    if (!item.date.startsWith(month)) return false
     if (city !== 'all' && item.city !== city) return false
     if (kind === 'leagues' && item.kind !== 'league') return false
+    if (seatsOnly && !item.seats) return false
     const detail = copy.items[item.id]
     const blob = [detail.title, detail.when, detail.where, ...detail.lines].join(' ').toLowerCase()
     if (query.trim() && !blob.includes(query.trim().toLowerCase())) return false
-
-    const wanted = chips.filter((chip): chip is StatusFlag => STATUS_CHIPS.includes(chip))
-    if (wanted.length) {
-      if (!wanted.some((flag) => item.statuses.includes(flag))) return false
-    } else if (item.statuses.includes('done') && !showPast) {
-      return false
-    }
-
-    const types = chips.filter((chip) => TYPE_CHIPS.includes(chip))
-    if (types.length) {
-      const format = item.format === 'single' ? 'single' : item.format === 'double' ? 'double' : 'team'
-      if (!types.includes(format)) return false
-    }
-    if (chips.includes('r350') && !item.cats.includes('r350')) return false
-    if (chips.includes('women') && !item.cats.includes('women')) return false
-    if (chips.includes('fit') && !item.fit) return false
-    if (chips.includes('seats') && !item.seats) return false
-    if (chips.includes('nomad') && item.club !== 'nomad') return false
+    if (when === 'finished') return isPast(item)
+    if (isPast(item)) return false
+    if (when === 'live') return item.statuses.includes('live')
+    if (when === 'upcoming') return item.statuses.includes('open') && !item.statuses.includes('live')
     return true
   }
 
-  const matched = exampleTournaments.filter(passes).sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id))
-  const past = matched.filter(isPast)
-  const upcoming = matched.filter((item) => !isPast(item))
-  const mine = upcoming.find((item) => item.mineToday)
-  const nextOpen = upcoming.find((item) => item.action === 'enter')
-  const dirty = query !== '' || month !== '2026-12' || city !== 'astana' || kind !== 'all' || chips.length > 0
-
-  const chipList: { id: Chip; label: string }[] = [
-    { id: 'open', label: copy.chipOpen },
-    { id: 'today', label: copy.chipToday },
-    { id: 'live', label: copy.chipLive },
-    { id: 'done', label: copy.chipDone },
-    { id: 'fit', label: copy.chipFit },
-    { id: 'seats', label: copy.chipSeats },
-    { id: 'single', label: copy.chipSingle },
-    { id: 'double', label: copy.chipDouble },
-    { id: 'team', label: copy.chipTeam },
-    { id: 'r350', label: copy.chipR350 },
-    { id: 'women', label: copy.chipWomen },
-    { id: 'nomad', label: copy.chipNomad },
-  ]
-
-  const toggle = (id: Chip) => {
-    setChips((current) => {
-      const next = current.includes(id) ? current.filter((item) => item !== id) : [...current, id]
-      if (id === 'done' && !current.includes(id)) setShowPast(true)
-      return next
-    })
-  }
-
-  const revealPast = () => {
-    setShowPast(true)
-    setChips((current) => (current.includes('done') ? current : [...current, 'done']))
-  }
-
-  const reset = () => {
-    setQuery('')
-    setMonth('2026-12')
-    setCity('astana')
-    setKind('all')
-    setChips([])
-    setShowPast(false)
-  }
+  const visible = exampleTournaments.filter(passes).sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id))
+  const mine = visible.find((item) => item.mineToday)
+  const nextOpen = visible.find((item) => item.action === 'enter')
 
   const groups = new Map<string, ExampleTournament[]>()
-  for (const item of upcoming) {
+  for (const item of visible) {
     groups.set(item.date, [...(groups.get(item.date) ?? []), item])
   }
 
   return (
     <main className="wrap schedule">
       <div className="schedule__head">
-        <div>
-          <h1 className="page-title">{copy.title}</h1>
+        <h1 className="page-title">{copy.title}</h1>
+      </div>
+
+      <label className="search">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+          <circle cx="7" cy="7" r="4.2" fill="none" stroke="currentColor" strokeWidth="1.4" />
+          <path d="M10.4 10.4 13.5 13.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+        </svg>
+        <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder={copy.search} type="search" />
+      </label>
+
+      <div className="filterbar">
+        <div className="seg seg--bar" role="group" aria-label={copy.whenAll}>
+          {(
+            [
+              ['all', copy.whenAll],
+              ['upcoming', copy.whenUpcoming],
+              ['live', copy.whenLive],
+              ['finished', copy.whenDone],
+            ] as const
+          ).map(([id, label]) => (
+            <button key={id} type="button" aria-pressed={when === id} onClick={() => setWhen(id)}>
+              {label}
+            </button>
+          ))}
         </div>
-        <div className="seg" role="group" aria-label={copy.title}>
+        <div className="seg seg--bar" role="group" aria-label={copy.list}>
           <button type="button" aria-pressed={view === 'list'} onClick={() => setView('list')}>
             {copy.list}
           </button>
           <button type="button" aria-pressed={view === 'calendar'} onClick={() => setView('calendar')}>
-            {copy.calendar}
+            {copy.viewMonth}
           </button>
         </div>
-      </div>
-
-      <div className="toolbar">
-        <label className="search">
-          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
-            <circle cx="7" cy="7" r="4.2" fill="none" stroke="currentColor" strokeWidth="1.4" />
-            <path d="M10.4 10.4 13.5 13.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
-          </svg>
-          <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder={copy.search} type="search" />
-        </label>
-        <select aria-label={copy.months[0]} value={month} onChange={(event) => setMonth(event.target.value)}>
-          {months.map((key) => {
-            const [y, m] = key.split('-').map(Number) as [number, number]
-            return (
-              <option key={key} value={key}>
-                {copy.months[m - 1]} {y}
-              </option>
-            )
-          })}
-        </select>
-        <select aria-label={copy.allCities} value={city} onChange={(event) => setCity(event.target.value as CityId | 'all')}>
-          <option value="all">{copy.allCities}</option>
-          {(Object.keys(copy.cities) as CityId[]).map((id) => (
-            <option key={id} value={id}>
-              {copy.cities[id]}
-            </option>
-          ))}
-        </select>
-        <div className="seg" role="group" aria-label={copy.kindEvents}>
+        <div className="seg seg--bar" role="group" aria-label={copy.kindEvents}>
           <button type="button" aria-pressed={kind === 'all'} onClick={() => setKind('all')}>
             {copy.kindEvents}
           </button>
@@ -169,49 +103,31 @@ export function TournamentsPage() {
             {copy.kindLeagues}
           </button>
         </div>
-        {dirty && (
-          <button type="button" className="textbtn" onClick={reset}>
-            {copy.reset}
-          </button>
-        )}
-      </div>
-
-      <div className="chips" role="toolbar">
-        {chipList.map((chip) => (
-          <button key={chip.id} type="button" className={chips.includes(chip.id) ? 'chip is-on' : 'chip'} aria-pressed={chips.includes(chip.id)} onClick={() => toggle(chip.id)}>
-            {chip.label}
-          </button>
-        ))}
+        <select className="filterbar__select" aria-label={copy.allCities} value={city} onChange={(event) => setCity(event.target.value as CityId | 'all')}>
+          <option value="all">{copy.allCities}</option>
+          {(Object.keys(copy.cities) as CityId[]).map((id) => (
+            <option key={id} value={id}>
+              {copy.cities[id]}
+            </option>
+          ))}
+        </select>
+        <label className="check-pill">
+          <input type="checkbox" checked={seatsOnly} onChange={(event) => setSeatsOnly(event.target.checked)} />
+          {copy.chipSeats}
+        </label>
       </div>
 
       {mine && <MineStrip item={mine} />}
 
       {view === 'calendar' ? (
-        <MonthGrid month={month} items={showPast || chips.includes('done') ? matched : upcoming} />
-      ) : upcoming.length === 0 && past.length === 0 ? (
+        <MonthGrid month="2026-12" items={visible} />
+      ) : visible.length === 0 ? (
         <p className="empty">{copy.empty}</p>
       ) : (
         <div className="days">
           {[...groups.entries()].map(([date, items]) => (
             <DayGroup key={date} date={date} items={items} />
           ))}
-        </div>
-      )}
-
-      {past.length > 0 && (
-        <div className="past-block">
-          {!showPast && !chips.includes('done') && (
-            <button type="button" className="textbtn textbtn--lg" onClick={revealPast}>
-              {copy.showPast}
-            </button>
-          )}
-          {(showPast || chips.includes('done')) && view === 'list' && (
-            <div className="days days--past">
-              {past.map((item) => (
-                <DayGroup key={item.id} date={item.date} items={[item]} />
-              ))}
-            </div>
-          )}
         </div>
       )}
 
